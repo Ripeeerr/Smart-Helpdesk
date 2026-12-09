@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_host: str = "localhost"
     postgres_port: int = 5432
+    admin_username: str | None = None
+    admin_password: str | None = None
+    admin_email: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
