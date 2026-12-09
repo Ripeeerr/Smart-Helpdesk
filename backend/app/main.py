@@ -4,12 +4,14 @@ from fastapi import FastAPI, HTTPException, status
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.api.routers.auth import router as auth_router
 from app.api.routers.priorities import router as priority_router
 from app.db.session import engine
 
 app = FastAPI()
 
 app.include_router(priority_router)
+app.include_router(auth_router)
 
 
 @app.get("/health")
